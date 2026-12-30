@@ -196,6 +196,10 @@ source.getContentDetails = function (url) {
 		subtitles: buildSubtitles(event),
 	});
 
+	if (event.thumbnails_url && event.length) {
+		details.getSeekThumbnailProvider = () => new SeekThumbnailProvider(event);
+	}
+
 	const acronym = eventConferenceAcronym(event);
 	if (acronym) {
 		details.getContentRecommendations = function () {
@@ -350,6 +354,36 @@ function buildSubtitles(event) {
 function subtitleUrl(rec) {
 	const base = rec.mime_type === 'text/vtt' ? 'https://static.media.ccc.de/media/' : BASE_URL + '/srt/';
 	return rec.recording_url.replace('https://cdn.media.ccc.de/', base);
+}
+
+// Seek bar previews
+
+// thumbnails_url is a WebVTT file whose cues point at tiles in sprite sheets: "00:02.445 --> 00:04.890\nsheet-00.jpg?xywh=160,0,160,90"
+class SeekThumbnailProvider {
+	constructor(event) {
+		this._url = event.thumbnails_url;
+		// Every video has 1000 evenly spaced tiles, so the length in seconds is also the spacing in milliseconds
+		this.resolutionMs = Math.ceil(event.length);
+	}
+	getThumbnail(positionMs) {
+		this._tiles ??= this._fetchTiles();
+		const tile = this._tiles.findLast((t) => t.time <= positionMs);
+		return tile ? { url: tile.url, frames: this._tiles.filter((t) => t.url === tile.url) } : {};
+	}
+	_fetchTiles() {
+		const resp = http.GET(this._url, {});
+		if (!resp.isOk) return [];
+		const baseUrl = this._url.slice(0, this._url.lastIndexOf('/') + 1);
+		const cues = resp.body.matchAll(/([\d:.]+) --> .*\s+(.+)\?xywh=(\d+),(\d+),(\d+),(\d+)/g);
+		return Array.from(cues, ([, start, file, x, y, w, h]) => ({
+			url: baseUrl + file,
+			time: Math.round(start.split(':').reduce((total, part) => total * 60 + Number(part), 0) * 1000),
+			x: Number(x),
+			y: Number(y),
+			w: Number(w),
+			h: Number(h),
+		}));
+	}
 }
 
 // Labels & codec detection

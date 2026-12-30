@@ -23,6 +23,7 @@ https://raw.githubusercontent.com/PixelMelt/grayjay-source-ccc/master/MediaCCCCo
 - Multi-quality video (H.264, VP9, AV1)
 - SRT and VTT subtitles with language labels
 - Multi-language recordings, with a language filter for the home feed
+- Preview thumbnails while seeking
 - Rich descriptions with speakers, tags, and event page links
 - Bitrate estimation from file size metadata
 
