@@ -286,21 +286,31 @@ function mapConferenceToChannel(conf) {
 function buildVideoSources(event) {
 	const sources = (event.recordings || [])
 		.filter((rec) => rec.mime_type?.startsWith('video/'))
-		.map(
-			(rec) =>
-				new VideoUrlSource({
-					url: rec.recording_url,
-					name: buildVideoLabel(rec),
-					width: rec.width || 0,
-					height: rec.height || 0,
-					container: rec.mime_type.split(';')[0],
-					codec: matchRecording(CODECS, rec) || '',
-					bitrate: estimateBitrate(rec),
-					duration: rec.length || event.length || 0,
-				}),
-		);
+		.map((rec) => {
+			const source = new VideoUrlSource({
+				url: rec.recording_url,
+				name: buildVideoLabel(rec),
+				width: rec.width || 0,
+				height: rec.height || 0,
+				container: rec.mime_type.split(';')[0],
+				codec: matchRecording(CODECS, rec) || '',
+				bitrate: estimateBitrate(rec),
+				duration: rec.length || event.length || 0,
+			});
+			// Set afterwards because the VideoUrlSource constructor drops it
+			source.priority = isPreferredRecording(rec, event);
+			return source;
+		});
 	sources.sort((a, b) => (b.height || 0) - (a.height || 0));
 	return new VideoSourceDescriptor(sources);
+}
+
+// SD files are 16:9 stored as 720x576. Grayjay ignores the pixel aspect ratio when sizing the portrait player and crops them,
+// so default to a square-pixel file, skipping dubs and slides-only recordings.
+function isPreferredRecording(rec, event) {
+	const isSd = rec.width === 720 && rec.height === 576;
+	const mainLanguage = (languages) => languages?.split('-')[0];
+	return !isSd && !/slides/i.test(rec.folder) && mainLanguage(rec.language) === mainLanguage(event.original_language);
 }
 
 function buildSubtitles(event) {
