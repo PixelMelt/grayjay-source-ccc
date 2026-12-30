@@ -20,9 +20,9 @@ https://raw.githubusercontent.com/PixelMelt/grayjay-source-ccc/master/MediaCCCCo
 - Full-text search across all events
 - Conferences as channels, with conference search and per-conference filtering
 - Video recommendations from the same conference
-- Multi-quality video (H.264, VP9, AV1) and audio-only tracks (MP3, Opus)
+- Multi-quality video (H.264, VP9, AV1)
 - VTT subtitles with language labels
-- Multi-language recordings, filterable via settings
+- Multi-language recordings, with a language filter for the home feed
 - Rich descriptions with speakers, tags, and event page links
 - Bitrate estimation from file size metadata
 
@@ -51,12 +51,11 @@ Use the DevServer (Settings > Developer Settings > Start Server) at
 
 This plugin uses the [media.ccc.de public API](https://api.media.ccc.de):
 
-- `GET /events/recent` -- Home feed (first page)
-- `GET /events?page=N&per_page=N` -- Home feed (subsequent pages)
+- `GET /events?page=N&per_page=N` -- Home feed
 - `GET /events/search?q=...` -- Search
-- `GET /events/{guid-or-slug}` -- Video detail + recommendations
+- `GET /events/{guid-or-slug}` -- Video detail
 - `GET /conferences` -- Conference listing
-- `GET /conferences/{acronym}` -- Conference detail + events list
+- `GET /conferences/{acronym}` -- Conference detail, events list and recommendations
 
 ## Attributions
 

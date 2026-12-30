@@ -12,10 +12,7 @@ fi
 
 # Sign (matching grayjay-sources/source-generator approach)
 SIG=$(openssl dgst -sha512 -sign "$PRIVKEY" "$SCRIPT" | openssl base64 -A)
-
-# Extract public key, strip PEM headers
-PUBKEY=$(openssl rsa -pubout -outform PEM -in "$PRIVKEY" 2>/dev/null \
-    | grep -v '^\-\-\-' | tr -d '\n')
+PUBKEY=$(openssl rsa -pubout -outform DER -in "$PRIVKEY" 2>/dev/null | openssl base64 -A)
 
 # Update config
 python3 -c "
@@ -30,8 +27,6 @@ with open('$CONFIG', 'w') as f:
 " "$SIG" "$PUBKEY"
 
 # Verify
-openssl rsa -pubout -outform DER -in "$PRIVKEY" -out /tmp/pubkey.der 2>/dev/null
-openssl dgst -sha512 -sign "$PRIVKEY" "$SCRIPT" > /tmp/sig.bin
-openssl dgst -sha512 -verify /tmp/pubkey.der -signature /tmp/sig.bin "$SCRIPT"
+echo "$SIG" | openssl base64 -d -A | openssl dgst -sha512 -prverify "$PRIVKEY" -signature /dev/stdin "$SCRIPT"
 
 echo "Updated $CONFIG with new signature."
