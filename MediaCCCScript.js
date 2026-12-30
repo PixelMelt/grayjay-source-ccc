@@ -204,6 +204,9 @@ source.getContentDetails = function (url) {
 				const j = Math.floor(Math.random() * (i + 1));
 				[siblings[i], siblings[j]] = [siblings[j], siblings[i]];
 			}
+			// Related talks first, the rest stay shuffled
+			const weights = Object.fromEntries((event.related || []).map((r) => [r.event_guid, r.weight]));
+			siblings.sort((a, b) => (weights[b.guid] || 0) - (weights[a.guid] || 0));
 			return new ContentPager(siblings.slice(0, 25).map(mapEventToVideo), false);
 		};
 	}

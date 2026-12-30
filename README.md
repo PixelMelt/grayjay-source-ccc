@@ -19,7 +19,7 @@ https://raw.githubusercontent.com/PixelMelt/grayjay-source-ccc/master/MediaCCCCo
 - Home feed with pagination into the full 15,000+ event archive
 - Full-text search across all events
 - Conferences as channels, with conference search and per-conference filtering
-- Video recommendations from the same conference
+- Video recommendations from the same conference, related talks first
 - Multi-quality video (H.264, VP9, AV1)
 - SRT and VTT subtitles with language labels
 - Multi-language recordings, with a language filter for the home feed
