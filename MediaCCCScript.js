@@ -4,6 +4,8 @@ const PLATFORM = 'media.ccc.de';
 const BASE_URL = 'https://media.ccc.de';
 const API_URL = 'https://api.media.ccc.de/public';
 const PAGE_SIZE = 50;
+// The archive had 356 pages in December 2026 and only grows, so a random start always leaves plenty to scroll
+const MAX_RANDOM_START_PAGE = 300;
 const HEADERS = { Accept: 'application/json' };
 
 const LANG_OPTIONS = ['', 'eng', 'deu', 'fra'];
@@ -120,7 +122,9 @@ source.saveState = function () {
 // Home / Search
 
 source.getHome = function () {
-	return new CCCHomePager(1);
+	const isRandom = Number(_settings.homeOrder) === 1;
+	// /events is in no particular order
+	return isRandom ? new CCCHomePager('/events', Math.ceil(Math.random() * MAX_RANDOM_START_PAGE)) : new CCCHomePager('/events/recent', 1);
 };
 source.searchSuggestions = function () {
 	return [];
@@ -217,16 +221,17 @@ source.getSubComments = function () {
 // Pagers
 
 class CCCHomePager extends VideoPager {
-	constructor(page) {
-		let events = fetchJson('/events?page=' + page + '&per_page=' + PAGE_SIZE)?.events || [];
+	constructor(path, page) {
+		let events = fetchJson(path + '?page=' + page)?.events || [];
 		const hasMore = events.length >= PAGE_SIZE;
 		const lang = LANG_OPTIONS[_settings.preferredLanguage];
 		if (lang) events = events.filter((e) => e.original_language?.includes(lang));
 		super(events.map(mapEventToVideo), hasMore);
+		this._path = path;
 		this._page = page;
 	}
 	nextPage() {
-		return new CCCHomePager(this._page + 1);
+		return new CCCHomePager(this._path, this._page + 1);
 	}
 }
 

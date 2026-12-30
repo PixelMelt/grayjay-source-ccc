@@ -7,10 +7,10 @@
   "sourceUrl": "https://raw.githubusercontent.com/PixelMelt/grayjay-source-ccc/master/MediaCCCConfig.json",
   "scriptUrl": "./MediaCCCScript.js",
   "repositoryUrl": "https://github.com/PixelMelt/grayjay-source-ccc",
-  "version": 4,
+  "version": 5,
   "iconUrl": "./MediaCCCIcon.png",
   "id": "c6a1e360-1d8a-4b9d-8c1a-2e3b4c5d6e7f",
-  "scriptSignature": "sgfn+mRjTmzHGFhBQMLt/1ggsrVOCp7YKjhjt5JZHN8Y9i/LQFDY59Ot01Eu5CNBoJy4phRBh+ebnsbCuU8phu6GaX+c7yPIZRusFP4ZNSECbd3NNcMErDPw4YXmgyYkWw00EB/uL/dli2V/VS3duli1eEmofOCosJ2JOwalw++q+h3vvPrQCaInwuuyzNxJMeniqQCTd51TdI6rJ9VzG5OP3LwXPFzwow+5+9qti5kQiOI5kAX+SAp2h3/ZFsNFflmotSTIGssRK2icpfDIntlgwwcFXgdjbspkgoVt2tHwtswZvJlyn0W1Y6Y9ob96t7I4jxUsccMsnwUiaRHynA==",
+  "scriptSignature": "j4RP+z5oj3gWm55H4IQjrQ3Lf18D2ho9OElMaHLjUpwBn9d13VEc6CYjLxdg7mN/BMPCRYwTj6zdaAgtaSGCdckhPqkBvddPM3jIFaksQpoXlyHOAddCD693/Cjt6/5ZeATeBTKILcH3GMbGFMZ0XZX9ZFOBrQOCmRLzqCqzIfC/JJzvvsKnE45EvQUE8+ksYEXd3iFVYPGPJ9Q4q9ThCC53nT/16ZEUDjFR68+3BDGUJciteLR0yquRwwdJIXPYX1GrvN8+eAnGnuGW0qkkZaBixRfwvt8ejLWo0BSZcz1UZLfut+W1YL+LHfjvCYOTjdMKJSbf3HM+of20vDuzMg==",
   "scriptPublicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8OnaJTpaY93P/X21djOEkZs9YmZhAnfEXUXT4FTa9CdaFE9HOVCFALvPeTV30kl/WLqss8/i4mkapinNfA3gmp0/te/IBl86Qf6yc/x/2brHFlM6YCRHOUA9C5m9N57s59WUYUvDnXat0iRO5g2tn3n83F+mBD/Q4ObNk1M1p3QEO7Wle0xL/UzWYW/ZmeRTn6o/5sLdD8Hj193/uCJ9/W27ex0LF7qTcDzjDBDHGJuo/eL9hkS2lWGBIqC9aL6gzSdirA+zN5+q+oRDdsRoljOXRisT2qB2+NRLuyjcNzCdoKZRxPOC/LpqifIPFbhPnqCFRWHyxVHo4SKPK29VJwIDAQAB",
   "maxDownloadParallelism": 1,
   "subscriptionRateLimit": 10,
@@ -39,6 +39,10 @@
     "4": [
       "Remove like and sub count which didnt really make sense to have set (they dont exist on the api)",
       "Make lang filter only apply to the home page and not the actual videos"
+    ],
+    "5": [
+      "Fix cropped video in portrait by playing HD files by default",
+      "Add a setting to show the most recent or random videos on the home page"
     ]
   },
   "packages": [
@@ -54,7 +58,7 @@
     {
       "variable": "preferredLanguage",
       "name": "Preferred Language",
-      "description": "Filter video/audio sources to show only recordings in this language. 'All Languages' shows every available recording.",
+      "description": "Only show home page videos in this language.",
       "type": "Dropdown",
       "default": "0",
       "options": [
@@ -62,6 +66,17 @@
         "English",
         "Deutsch",
         "Français"
+      ]
+    },
+    {
+      "variable": "homeOrder",
+      "name": "Home Page Videos",
+      "description": "Show the most recently released videos, or random ones from the whole archive.",
+      "type": "Dropdown",
+      "default": "0",
+      "options": [
+        "Most Recent",
+        "Random"
       ]
     }
   ]

@@ -28,7 +28,8 @@ https://raw.githubusercontent.com/PixelMelt/grayjay-source-ccc/master/MediaCCCCo
 
 ## Settings
 
-Preferred Language: All Languages (default), English, Deutsch, or Français.
+- Preferred Language (home feed): All Languages (default), English, Deutsch, or Français
+- Home Page Videos: Most Recent (default) or Random
 
 ## Development
 
@@ -51,7 +52,8 @@ Use the DevServer (Settings > Developer Settings > Start Server) at
 
 This plugin uses the [media.ccc.de public API](https://api.media.ccc.de):
 
-- `GET /events?page=N&per_page=N` -- Home feed
+- `GET /events/recent?page=N` -- Home feed (most recent)
+- `GET /events?page=N` -- Home feed (random)
 - `GET /events/search?q=...` -- Search
 - `GET /events/{guid-or-slug}` -- Video detail
 - `GET /conferences` -- Conference listing

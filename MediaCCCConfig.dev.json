@@ -7,7 +7,7 @@
   "sourceUrl": "http://localhost:8000/MediaCCCConfig.dev.json",
   "scriptUrl": "./MediaCCCScript.js",
   "repositoryUrl": "https://github.com/PixelMelt/grayjay-source-ccc",
-  "version": 4,
+  "version": 5,
   "iconUrl": "./MediaCCCIcon.png",
   "id": "c6a1e360-1d8a-4b9d-8c1a-2e3b4c5d6e7f",
   "scriptSignature": "",
@@ -39,6 +39,10 @@
     "4": [
       "Remove like and sub count which didnt really make sense to have set (they dont exist on the api)",
       "Make lang filter only apply to the home page and not the actual videos"
+    ],
+    "5": [
+      "Fix cropped video in portrait by playing HD files by default",
+      "Add a setting to show the most recent or random videos on the home page"
     ]
   },
   "packages": [
@@ -54,7 +58,7 @@
     {
       "variable": "preferredLanguage",
       "name": "Preferred Language",
-      "description": "Filter video/audio sources to show only recordings in this language. 'All Languages' shows every available recording.",
+      "description": "Only show home page videos in this language.",
       "type": "Dropdown",
       "default": "0",
       "options": [
@@ -62,6 +66,17 @@
         "English",
         "Deutsch",
         "Français"
+      ]
+    },
+    {
+      "variable": "homeOrder",
+      "name": "Home Page Videos",
+      "description": "Show the most recently released videos, or random ones from the whole archive.",
+      "type": "Dropdown",
+      "default": "0",
+      "options": [
+        "Most Recent",
+        "Random"
       ]
     }
   ]
