@@ -31,6 +31,7 @@ https://raw.githubusercontent.com/PixelMelt/grayjay-source-ccc/master/MediaCCCCo
 
 - Preferred Language (home feed): All Languages (default), English, Deutsch, or Français
 - Home Page Videos: Most Recent (default) or Random
+- Audio Only: off (default) or on, to play MP3/Opus recordings instead of video
 
 ## Development
 

@@ -78,6 +78,13 @@
         "Most Recent",
         "Random"
       ]
+    },
+    {
+      "variable": "audioOnly",
+      "name": "Audio Only",
+      "description": "Play and download recordings as audio without video, which uses far less data.",
+      "type": "Boolean",
+      "default": "false"
     }
   ]
 }

@@ -296,6 +296,11 @@ function mapConferenceToChannel(conf) {
 // Video sources (CCC files are muxed video+audio; uses VideoSourceDescriptor)
 
 function buildVideoSources(event) {
+	if (String(_settings.audioOnly) === 'true') {
+		const audioSources = buildAudioSources(event);
+		if (audioSources.length) return new UnMuxVideoSourceDescriptor([], audioSources);
+	}
+
 	const sources = (event.recordings || [])
 		.filter((rec) => rec.mime_type?.startsWith('video/'))
 		.map((rec) => {
@@ -321,8 +326,32 @@ function buildVideoSources(event) {
 // so default to a square-pixel file, skipping dubs and slides-only recordings.
 function isPreferredRecording(rec, event) {
 	const isSd = rec.width === 720 && rec.height === 576;
+	return !isSd && !/slides/i.test(rec.folder) && isOriginalLanguage(rec, event);
+}
+
+function isOriginalLanguage(rec, event) {
 	const mainLanguage = (languages) => languages?.split('-')[0];
-	return !isSd && !/slides/i.test(rec.folder) && mainLanguage(rec.language) === mainLanguage(event.original_language);
+	return mainLanguage(rec.language) === mainLanguage(event.original_language);
+}
+
+function buildAudioSources(event) {
+	return (event.recordings || [])
+		.filter((rec) => rec.mime_type?.startsWith('audio/'))
+		.map((rec) => {
+			const format = matchRecording(AUDIO_FORMATS, rec) || rec.mime_type;
+			const source = new AudioUrlSource({
+				url: rec.recording_url,
+				name: format + ' ' + languageLabel(rec.language),
+				container: rec.mime_type,
+				codec: format.toLowerCase(),
+				bitrate: estimateBitrate(rec),
+				duration: rec.length || event.length || 0,
+				language: LANG_TO_2[rec.language] || rec.language,
+			});
+			// Set afterwards because the AudioUrlSource constructor drops it
+			source.priority = isOriginalLanguage(rec, event);
+			return source;
+		});
 }
 
 function buildSubtitles(event) {
@@ -395,6 +424,11 @@ const FORMAT_LABELS = [
 	[/ogg/i, 'Ogg'],
 	[/mp4/i, 'MP4'],
 ];
+const AUDIO_FORMATS = [
+	[/opus/i, 'Opus'],
+	[/mp3|mpeg/i, 'MP3'],
+	[/ogg/i, 'Ogg'],
+];
 const CODECS = [
 	[/h264/i, 'h264'],
 	[/av0?1/i, 'av1'],
@@ -420,8 +454,12 @@ function buildVideoLabel(rec) {
 	parts.push(matchRecording(FORMAT_LABELS, rec) || rec.folder || rec.mime_type);
 	if (/\bweb\b/i.test(rec.folder)) parts.push('Web');
 	if (rec.high_quality) parts.push('HQ');
-	if (rec.language) parts.push('[' + rec.language.split('-').map(formatLanguage).join(' / ') + ']');
+	if (rec.language) parts.push(languageLabel(rec.language));
 	return parts.join(' ');
+}
+
+function languageLabel(languages) {
+	return '[' + languages.split('-').map(formatLanguage).join(' / ') + ']';
 }
 
 // UI / metadata
