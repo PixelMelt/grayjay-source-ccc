@@ -10,7 +10,7 @@
   "version": 4,
   "iconUrl": "./MediaCCCIcon.png",
   "id": "c6a1e360-1d8a-4b9d-8c1a-2e3b4c5d6e7f",
-  "scriptSignature": "7ktU3Ays+bQ4HGXVCYE+6RNiI1lBztNkAY1yeDab/S9+9K1atmVTLx+n92wRVjYahUVLDOi3/5+p5j9MB6h+aWA90ir2mWOjZ1Yy/xxTKorUJrsnKapPAjFBacltlYknMaji6YYGObYfh15RlJrg8Z1qEKhMtILjf/GTVZ8xxGkxXgvN5yWe785zOWS2mz+u5RDiK/3I4BycSUoTPDaWAtxccgP9bzh0LcZickSw43/nU4Ek97E22SRFJJE4ZE1mfqWmEh/Ut6LYWq+9EHXKRyZesLWmMhQ72mgJKnMBmoE9wSX7lYl9kEzmgtLA+ACd0u6EzYv75RVnr44PXz/lqQ==",
+  "scriptSignature": "sgfn+mRjTmzHGFhBQMLt/1ggsrVOCp7YKjhjt5JZHN8Y9i/LQFDY59Ot01Eu5CNBoJy4phRBh+ebnsbCuU8phu6GaX+c7yPIZRusFP4ZNSECbd3NNcMErDPw4YXmgyYkWw00EB/uL/dli2V/VS3duli1eEmofOCosJ2JOwalw++q+h3vvPrQCaInwuuyzNxJMeniqQCTd51TdI6rJ9VzG5OP3LwXPFzwow+5+9qti5kQiOI5kAX+SAp2h3/ZFsNFflmotSTIGssRK2icpfDIntlgwwcFXgdjbspkgoVt2tHwtswZvJlyn0W1Y6Y9ob96t7I4jxUsccMsnwUiaRHynA==",
   "scriptPublicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8OnaJTpaY93P/X21djOEkZs9YmZhAnfEXUXT4FTa9CdaFE9HOVCFALvPeTV30kl/WLqss8/i4mkapinNfA3gmp0/te/IBl86Qf6yc/x/2brHFlM6YCRHOUA9C5m9N57s59WUYUvDnXat0iRO5g2tn3n83F+mBD/Q4ObNk1M1p3QEO7Wle0xL/UzWYW/ZmeRTn6o/5sLdD8Hj193/uCJ9/W27ex0LF7qTcDzjDBDHGJuo/eL9hkS2lWGBIqC9aL6gzSdirA+zN5+q+oRDdsRoljOXRisT2qB2+NRLuyjcNzCdoKZRxPOC/LpqifIPFbhPnqCFRWHyxVHo4SKPK29VJwIDAQAB",
   "maxDownloadParallelism": 1,
   "subscriptionRateLimit": 10,
