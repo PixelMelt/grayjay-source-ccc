@@ -21,7 +21,7 @@ https://raw.githubusercontent.com/PixelMelt/grayjay-source-ccc/master/MediaCCCCo
 - Conferences as channels, with conference search and per-conference filtering
 - Video recommendations from the same conference
 - Multi-quality video (H.264, VP9, AV1)
-- VTT subtitles with language labels
+- SRT and VTT subtitles with language labels
 - Multi-language recordings, with a language filter for the home feed
 - Rich descriptions with speakers, tags, and event page links
 - Bitrate estimation from file size metadata

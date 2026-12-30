@@ -326,8 +326,27 @@ function buildSubtitles(event) {
 			let label = formatLanguage(lang3);
 			if (rec.state === 'auto') label += ' (auto)';
 			if (rec.state === 'translated') label += ' (translated)';
-			return { name: label, url: rec.recording_url, format: rec.mime_type, language: LANG_TO_2[lang3] || lang3 };
+			const url = subtitleUrl(rec);
+			return {
+				name: label,
+				url,
+				format: rec.mime_type,
+				language: LANG_TO_2[lang3] || lang3,
+				// Grayjay plays on without subtitles if this throws, but stops the video if it fails to load the URL itself
+				getSubtitles() {
+					const resp = http.GET(url, {});
+					// Missing files can come back as an HTML error page with status 200
+					if (!resp.isOk || !resp.body.includes('-->')) throw new ScriptException('Failed to fetch subtitles: HTTP ' + resp.code);
+					return resp.body;
+				},
+			};
 		});
+}
+
+// The API links subtitles on the CDN, which does not have them. These are the locations media.ccc.de itself uses.
+function subtitleUrl(rec) {
+	const base = rec.mime_type === 'text/vtt' ? 'https://static.media.ccc.de/media/' : BASE_URL + '/srt/';
+	return rec.recording_url.replace('https://cdn.media.ccc.de/', base);
 }
 
 // Labels & codec detection
