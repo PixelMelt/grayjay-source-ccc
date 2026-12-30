@@ -17,6 +17,7 @@ https://raw.githubusercontent.com/PixelMelt/grayjay-source-ccc/master/MediaCCCCo
 ## Features
 
 - Home feed with pagination into the full 15,000+ event archive
+- Live streams on the home page while a conference is streaming
 - Full-text search across all events
 - Conferences as channels, with conference search and per-conference filtering
 - Video recommendations from the same conference, related talks first
@@ -58,6 +59,7 @@ This plugin uses the [media.ccc.de public API](https://api.media.ccc.de):
 - `GET /events?page=N` -- Home feed (random)
 - `GET /events/search?q=...` -- Search
 - `GET /events/{guid-or-slug}` -- Video detail
+- `GET https://streaming.media.ccc.de/streams/v2.json` -- Live streams
 - `GET /conferences` -- Conference listing
 - `GET /conferences/{acronym}` -- Conference detail, events list and recommendations
 
