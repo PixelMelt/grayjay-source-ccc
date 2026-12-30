@@ -3,6 +3,7 @@
 const PLATFORM = 'media.ccc.de';
 const BASE_URL = 'https://media.ccc.de';
 const API_URL = 'https://api.media.ccc.de/public';
+const STREAMING_URL = 'https://streaming.media.ccc.de';
 const PAGE_SIZE = 50;
 // The archive had 356 pages in December 2026 and only grows, so a random start always leaves plenty to scroll
 const MAX_RANDOM_START_PAGE = 300;
@@ -76,8 +77,8 @@ let _logoCacheLoaded = false;
 // API
 
 // Returns null on HTTP failure
-function fetchJson(path) {
-	const resp = http.GET(API_URL + path, HEADERS);
+function fetchJson(path, baseUrl = API_URL) {
+	const resp = http.GET(baseUrl + path, HEADERS);
 	return resp.isOk ? JSON.parse(resp.body) : null;
 }
 
@@ -123,8 +124,13 @@ source.saveState = function () {
 
 source.getHome = function () {
 	const isRandom = Number(_settings.homeOrder) === 1;
+	const live = fetchLiveRooms()
+		.filter(({ conference }) => conference.isCurrentlyStreaming)
+		.map((liveRoom) => new PlatformVideo(liveVideoFields(liveRoom)));
 	// /events is in no particular order
-	return isRandom ? new CCCHomePager('/events', Math.ceil(Math.random() * MAX_RANDOM_START_PAGE)) : new CCCHomePager('/events/recent', 1);
+	return isRandom
+		? new CCCHomePager('/events', Math.ceil(Math.random() * MAX_RANDOM_START_PAGE), live)
+		: new CCCHomePager('/events/recent', 1, live);
 };
 source.searchSuggestions = function () {
 	return [];
@@ -178,10 +184,12 @@ function getConferenceVideos(channelUrl, query) {
 // Content Details
 
 source.isContentDetailsUrl = function (url) {
-	return /media\.ccc\.de\/v\/[^/?#]+/.test(url);
+	return /media\.ccc\.de\/v\/[^/?#]+/.test(url) || LIVE_ROOM_URL.test(url);
 };
 
 source.getContentDetails = function (url) {
+	if (LIVE_ROOM_URL.test(url)) return getLiveDetails(url);
+
 	const identifier = extractEventIdentifier(url);
 	if (!identifier) throw new ScriptException('Invalid event URL: ' + url);
 
@@ -228,12 +236,12 @@ source.getSubComments = function () {
 // Pagers
 
 class CCCHomePager extends VideoPager {
-	constructor(path, page) {
+	constructor(path, page, live = []) {
 		let events = fetchJson(path + '?page=' + page)?.events || [];
 		const hasMore = events.length >= PAGE_SIZE;
 		const lang = LANG_OPTIONS[_settings.preferredLanguage];
 		if (lang) events = events.filter((e) => e.original_language?.includes(lang));
-		super(events.map(mapEventToVideo), hasMore);
+		super([...live, ...events.map(mapEventToVideo)], hasMore);
 		this._path = path;
 		this._page = page;
 	}
@@ -385,6 +393,64 @@ function subtitleUrl(rec) {
 	return rec.recording_url.replace('https://cdn.media.ccc.de/', base);
 }
 
+// Live streams
+
+const LIVE_ROOM_URL = /streaming\.media\.ccc\.de\/([^/?#]+\/[^/?#]+)/;
+
+function fetchLiveRooms() {
+	const conferences = fetchJson('/streams/v2.json', STREAMING_URL) || [];
+	return conferences
+		.flatMap((conference) => conference.groups.flatMap((group) => group.rooms.map((room) => ({ conference, room }))))
+		.filter(({ room }) => liveVideoStreams(room).length);
+}
+
+// Audio and slides streams have other types
+function liveVideoStreams(room) {
+	return room.streams.filter((stream) => stream.type === 'video' && stream.urls.hls);
+}
+
+function currentTalk({ room }) {
+	const talk = room.talks?.current;
+	return talk && !talk.special ? talk : null; // Special entries are pauses and gaps
+}
+
+function liveVideoFields(liveRoom) {
+	const { conference, room } = liveRoom;
+	const talk = currentTalk(liveRoom);
+	return {
+		id: new PlatformID(PLATFORM, room.link, _config.id),
+		name: talk ? talk.title + ' (' + room.display + ')' : room.display,
+		thumbnails: new Thumbnails([new Thumbnail(room.poster, 1080), new Thumbnail(room.thumb, 720)]),
+		author: conferenceAuthorLink(conference.conference, conference.slug),
+		datetime: talk?.start ?? Math.floor(Date.now() / 1000),
+		url: room.link,
+		isLive: true,
+	};
+}
+
+function getLiveDetails(url) {
+	const roomPath = extractSegment(url, LIVE_ROOM_URL);
+	const liveRoom = fetchLiveRooms().find(({ room }) => extractSegment(room.link, LIVE_ROOM_URL) === roomPath);
+	if (!liveRoom) throw new UnavailableException('This live stream has ended');
+
+	const sources = liveVideoStreams(liveRoom.room)
+		.sort((a, b) => a.isTranslated - b.isTranslated)
+		.map(
+			(stream) =>
+				new HLSSource({ name: stream.display, url: stream.urls.hls.url, width: stream.videoSize?.[0], height: stream.videoSize?.[1] }),
+		);
+	const talk = currentTalk(liveRoom);
+	const fields = liveVideoFields(liveRoom);
+	return new PlatformVideoDetails({
+		...fields,
+		shareUrl: fields.url,
+		description: [talk?.speaker, talk?.url, liveRoom.conference.description].filter(Boolean).join('\n\n'),
+		video: new VideoSourceDescriptor(sources),
+		live: sources[0],
+		rating: new RatingLikes(0),
+	});
+}
+
 // Seek bar previews
 
 // thumbnails_url is a WebVTT file whose cues point at tiles in sprite sheets: "00:02.445 --> 00:04.890\nsheet-00.jpg?xywh=160,0,160,90"
@@ -472,8 +538,10 @@ function buildThumbnails(event) {
 }
 
 function buildAuthorLink(event) {
-	const title = event.conference_title || 'Unknown Conference';
-	const acronym = eventConferenceAcronym(event);
+	return conferenceAuthorLink(event.conference_title || 'Unknown Conference', eventConferenceAcronym(event));
+}
+
+function conferenceAuthorLink(title, acronym) {
 	const url = acronym ? BASE_URL + '/c/' + acronym : BASE_URL;
 	return new PlatformAuthorLink(new PlatformID(PLATFORM, acronym || title, _config.id), title, url, getConferenceLogo(acronym));
 }

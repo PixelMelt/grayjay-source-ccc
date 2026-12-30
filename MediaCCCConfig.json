@@ -7,10 +7,10 @@
   "sourceUrl": "https://raw.githubusercontent.com/PixelMelt/grayjay-source-ccc/master/MediaCCCConfig.json",
   "scriptUrl": "./MediaCCCScript.js",
   "repositoryUrl": "https://github.com/PixelMelt/grayjay-source-ccc",
-  "version": 5,
+  "version": 6,
   "iconUrl": "./MediaCCCIcon.png",
   "id": "c6a1e360-1d8a-4b9d-8c1a-2e3b4c5d6e7f",
-  "scriptSignature": "jwC8UrtKqfIg0WbaB3rg+uSMditS+Rmigf2gTUeBE57Z4InW7f2B6a56TsHpTx6KeHs7GciZMEbcu4jEQVPMVaWw+XFVLFy8oFaQPpRTISGY/xC/H3jThpFyPns9XNnhMziqlrgfdHmKo1t7OKqnyXQFtHh+YeQka7n3ALwHXkmiaqDsTEIlmp7QbBH88YsyUNHnhhk6xsizhYPV3Ahgwooz8bulcRqX6S+LeFFyKauhW/1flsvRp7IhpleXs7GqE8zQRXiCEaiBlCUFAa9TcNCxDiytNeRkN4oBKVSfntq1hvC4IFX8xDAlyG0hi/bRXG+L2maAA95jggAm9MfveQ==",
+  "scriptSignature": "v4ukjDFsJaAKpFrxXpjFFGs1NfpZ3dXYHXTakStGb68Th/GMA0A8KdojJyuvsio5zOKrCBCcaemamLwdBM3bI04vE9A8QNVqcPBQFcrpWyViEhRE+1oe/4FuphkZ8eVpQOYB8d+609w8SiKWHjlw+B+blEoN3havMm0+qwjx8IRbdfS55vLf4Jf9melBiduNoWVKKpXBEft4q8Zy24ujdpSFNFRoUP1U+K4RAFcM1jGL5jmG8SKBpGiqg8Wcbzv80Tk+mi2vxRoKmiNgbTKV9JsRLpGwQcr4u6QsjYu68IXLWuPIQMCTkyIVEIPK18KUQnmWzdBZ45W/0hXXx1XupA==",
   "scriptPublicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8OnaJTpaY93P/X21djOEkZs9YmZhAnfEXUXT4FTa9CdaFE9HOVCFALvPeTV30kl/WLqss8/i4mkapinNfA3gmp0/te/IBl86Qf6yc/x/2brHFlM6YCRHOUA9C5m9N57s59WUYUvDnXat0iRO5g2tn3n83F+mBD/Q4ObNk1M1p3QEO7Wle0xL/UzWYW/ZmeRTn6o/5sLdD8Hj193/uCJ9/W27ex0LF7qTcDzjDBDHGJuo/eL9hkS2lWGBIqC9aL6gzSdirA+zN5+q+oRDdsRoljOXRisT2qB2+NRLuyjcNzCdoKZRxPOC/LpqifIPFbhPnqCFRWHyxVHo4SKPK29VJwIDAQAB",
   "maxDownloadParallelism": 1,
   "subscriptionRateLimit": 10,
@@ -43,6 +43,13 @@
     "5": [
       "Fix cropped video in portrait by playing HD files by default",
       "Add a setting to show the most recent or random videos on the home page"
+    ],
+    "6": [
+      "Fix subtitles not loading and stopping the video",
+      "Show preview thumbnails while seeking",
+      "Recommend related talks first",
+      "Add a setting to play recordings as audio only",
+      "Show live streams on the home page while a conference is streaming"
     ]
   },
   "packages": [
@@ -52,7 +59,8 @@
     "media.ccc.de",
     "static.media.ccc.de",
     "cdn.media.ccc.de",
-    "api.media.ccc.de"
+    "api.media.ccc.de",
+    "streaming.media.ccc.de"
   ],
   "settings": [
     {

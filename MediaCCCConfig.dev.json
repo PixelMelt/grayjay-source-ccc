@@ -7,7 +7,7 @@
   "sourceUrl": "http://localhost:8000/MediaCCCConfig.dev.json",
   "scriptUrl": "./MediaCCCScript.js",
   "repositoryUrl": "https://github.com/PixelMelt/grayjay-source-ccc",
-  "version": 5,
+  "version": 6,
   "iconUrl": "./MediaCCCIcon.png",
   "id": "c6a1e360-1d8a-4b9d-8c1a-2e3b4c5d6e7f",
   "scriptSignature": "",
@@ -43,6 +43,13 @@
     "5": [
       "Fix cropped video in portrait by playing HD files by default",
       "Add a setting to show the most recent or random videos on the home page"
+    ],
+    "6": [
+      "Fix subtitles not loading and stopping the video",
+      "Show preview thumbnails while seeking",
+      "Recommend related talks first",
+      "Add a setting to play recordings as audio only",
+      "Show live streams on the home page while a conference is streaming"
     ]
   },
   "packages": [
@@ -52,7 +59,8 @@
     "media.ccc.de",
     "static.media.ccc.de",
     "cdn.media.ccc.de",
-    "api.media.ccc.de"
+    "api.media.ccc.de",
+    "streaming.media.ccc.de"
   ],
   "settings": [
     {
